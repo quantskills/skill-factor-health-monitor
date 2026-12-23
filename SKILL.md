@@ -1,6 +1,44 @@
 ---
-name: factor-health-monitor
-description: Monitor calendar-time factor effectiveness with rolling IC/IR, negative CUSUM change detection, Kalman posterior IC, decay probabilities, and weight-reduction suggestions. Use when the user asks whether a factor is still working now; use factor-decay instead for prediction-horizon decay.
+name: skill-factor-health-monitor
+description: Monitor calendar-time factor effectiveness with rolling IC/IR, negative CUSUM change-point detection, Kalman posterior IC, decay probabilities, and weight-reduction suggestions. Use when checking whether an alpha factor is decaying or requires down-weighting.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-factor-health-monitor
+  repository_url: https://github.com/quantskills/skill-factor-health-monitor
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / Duzey
+  catalog:
+    category: "02"
+    subcategory: 02.factor-evaluation
+  workflow:
+    primary_stage: monitoring
+    workflow_stages:
+    - evaluation
+    - monitoring
+    - risk
+  tags:
+  - factor-decay
+  - cusum
+  - kalman-filter
+  - ic-monitoring
+  - rebalancing
+  requires: []
+  summary_zh: 基于滚动 IC/IR、负向 CUSUM 与卡尔曼滤波持续监测因子衰退概率，输出绿黄红预警与降权建议。
+  summary_en: Monitors calendar-time factor decay using rolling IC/IR, negative CUSUM, and Kalman filtering to output health alerts and weight adjustments.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # 因子衰退预警与动态再平衡
@@ -38,3 +76,14 @@ python scripts\factor_health.py --panel data\factors --returns data\next_returns
 - “提前 5 天”必须在未参与调参的历史失效案例上验证；没有案例数据时只提供可运行的验收程序。
 - 未提供人工确认的“已衰退因子”标签时，不得宣称真实预警准确率或提前量达标。
 - 数据修订、股票池改变、行业中性化变化也可能造成 IC 变点，应在降权前排查。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Caller-provided long-format cross-sectional factor and forward-return panels (`references/data-contract.md`); synthetic demo generator included.
+- **核心假设**：Cross-sectional rank IC sequences exhibit locally smooth mean shifts detectable via Kalman state dynamics and CUSUM statistics.
+- **关键参数**：Rolling IC windows (20/60/120 trading days), CUSUM drift/threshold settings, Kalman process/observation noise, and alert cutoffs.
+- **适用限制**：A red alert indicates statistical evidence favoring temporary down-weighting review, not mathematical proof of permanent alpha extinction.
+- **风险边界**：Monitoring signals do not directly execute portfolio trades; false alarms during cyclical factor drawdowns can cause whipsaw if automated blindly.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **Duzey** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
